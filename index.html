@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unite Esports Recrutamentos | Avaliação Oficial</title>
+    <meta name="description" content="Portal oficial de recrutamento da Unite Esports. Consulta os requisitos e envia a tua candidatura com os teus clipes de Fortnite.">
+    <meta name="robots" content="index, follow">
+    <style>
+        :root {
+            --bg-dark: #0a0b10;
+            --bg-card: #131620;
+            --primary: #6c5ce7;
+            --primary-hover: #5849c4;
+            --discord: #5865F2;
+            --discord-hover: #4752C4;
+            --accent: #00cec9;
+            --text-main: #ffffff;
+            --text-muted: #a0a5b5;
+            --border: #252a3a;
+            --danger: #ff4757;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            padding: 40px 20px;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 30px;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        header p {
+            color: var(--text-muted);
+            margin-top: 10px;
+        }
+
+        .card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+        }
+
+        h2 {
+            color: var(--accent);
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .discord-box {
+            background-color: rgba(88, 101, 242, 0.12);
+            border: 1px solid var(--discord);
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .discord-box h3 {
+            color: #ffffff;
+            margin-bottom: 8px;
+            font-size: 1.2rem;
+        }
+
+        .discord-box p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 15px;
+        }
+
+        .discord-user-tag {
+            display: inline-block;
+            background-color: var(--bg-dark);
+            border: 1px solid var(--border);
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-family: monospace;
+            font-size: 1.1rem;
+            color: var(--accent);
+            margin-bottom: 15px;
+        }
+
+        .btn-discord {
+            background-color: var(--discord);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: auto;
+        }
+
+        .btn-discord:hover {
+            background-color: var(--discord-hover);
+        }
+
+        #copy-feedback {
+            display: none;
+            color: #2ed573;
+            font-size: 0.9rem;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+
+        .rules-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .rule-box {
+            background-color: rgba(255,255,255,0.03);
+            border-left: 3px solid var(--primary);
+            padding: 15px;
+            border-radius: 6px;
+        }
+
+        .rule-box strong {
+            display: block;
+            color: var(--text-main);
+            margin-bottom: 5px;
+            font-size: 1.05rem;
+        }
+
+        .rule-box span {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .loadout-banner {
+            background-color: rgba(0, 206, 201, 0.1);
+            border: 1px solid var(--accent);
+            padding: 12px 20px;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: bold;
+            color: var(--accent);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        input[type="text"],
+        input[type="password"],
+        input[type="url"],
+        textarea {
+            width: 100%;
+            padding: 12px 15px;
+            background-color: var(--bg-dark);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: var(--text-main);
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        small {
+            display: block;
+            color: var(--text-muted);
+            margin-top: 5px;
+            font-size: 0.85rem;
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 15px;
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .btn-submit:hover {
+            background-color: var(--primary-hover);
+        }
+
+        #success-message {
+            display: none;
+            background-color: rgba(46, 213, 115, 0.15);
+            border: 1px solid #2ed573;
+            color: #2ed573;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<!-- Portal público de recrutamento -->
+<div id="main-content">
+    <div class="container">
+        <header>
+            <h1>Unite Esports</h1>
+            <p>Portal Oficial de Recrutamento & Avaliação</p>
+        </header>
+
+        <!-- Secção Direta para Adicionar no Discord -->
+        <div class="discord-box">
+            <h3>🎮 Passo 1: Adiciona o Recrutador no Discord</h3>
+            <p>Clica no botão abaixo para copiar o username do Discord e abrir a aplicação para enviares pedido de amizade:</p>
+            <div>
+                <span class="discord-user-tag">rodr_14</span>
+                <span style="color: var(--text-muted); margin: 0 8px;">(Unite | Spider_Gui14)</span>
+            </div>
+            <button type="button" class="btn-discord" onclick="copyAndOpenDiscord()">
+                📋 Copiar Nick & Abrir Discord
+            </button>
+            <div id="copy-feedback">✅ Username "rodr_14" copiado! Cola na aba Adicionar Amigo do Discord.</div>
+        </div>
+
+        <!-- Secção de Requisitos da Avaliação -->
+        <div class="card">
+            <h2>📋 Passo 2: Requisitos da Avaliação</h2>
+            <div class="rules-grid">
+                <div class="rule-box">
+                    <strong>🎯 Mira</strong>
+                    <span>Blackoutz Training (Bounce Tracking, Surge Tags, Glider Tracking)</span>
+                </div>
+                <div class="rule-box">
+                    <strong>🏗️ Freebuild</strong>
+                    <span>Blackoutz Training</span>
+                </div>
+                <div class="rule-box">
+                    <strong>⚔️ X1</strong>
+                    <span>Mapa do Edson</span>
+                </div>
+                <div class="rule-box">
+                    <strong>🧠 Noção de Jogo</strong>
+                    <span>Solo Cup Zone</span>
+                </div>
+            </div>
+            <div class="loadout-banner">
+                🔫 Armas Obrigatórias: Scar & Spas
+            </div>
+        </div>
+
+        <!-- Formulário de Envio -->
+        <div class="card">
+            <h2>🚀 Passo 3: Enviar Clipes & Candidatura</h2>
+            <form id="tryout-form">
+                <div class="form-group">
+                    <label for="discord">O teu Discord *</label>
+                    <input type="text" id="discord" name="discord" placeholder="Ex: jogador123" required>
+                    <small>Coloca o teu username exato para sabermos quem és quando adicionares.</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="nick">Nick no Fortnite *</label>
+                    <input type="text" id="nick" name="nick" placeholder="O teu nome in-game" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="clip-mira">Link do Clipe — Mira (Blackoutz Training) *</label>
+                    <input type="url" id="clip-mira" name="clip_mira" placeholder="Link do clipe (Medal, YouTube, etc.)" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="clip-freebuild">Link do Clipe — Freebuild (Blackoutz Training) *</label>
+                    <input type="url" id="clip-freebuild" name="clip_freebuild" placeholder="Link do clipe (Medal, YouTube, etc.)" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="clip-x1">Link do Clipe — X1 (Mapa do Edson) *</label>
+                    <input type="url" id="clip-x1" name="clip_x1" placeholder="Link do clipe (Medal, YouTube, etc.)" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="clip-nocao">Link do Clipe — Noção de Jogo (Solo Cup Zone) *</label>
+                    <input type="url" id="clip-nocao" name="clip_nocao" placeholder="Link do clipe (Medal, YouTube, etc.)" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="notas">Observações (Opcional)</label>
+                    <textarea id="notas" name="notas" rows="3" placeholder="Algo que queiras acrescentar (ex: horários disponíveis, earnings, PR...)"></textarea>
+                </div>
+
+                <button type="submit" class="btn-submit">Submeter Avaliação</button>
+            </form>
+
+            <div id="success-message">
+                <strong>✅ Candidatura enviada com sucesso!</strong><br>
+                Não te esqueças de adicionar <strong>rodr_14</strong> (Unite | Spider_Gui14) no Discord para concluíres o processo.
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function copyAndOpenDiscord() {
+        navigator.clipboard.writeText("rodr_14").then(() => {
+            document.getElementById('copy-feedback').style.display = 'block';
+            setTimeout(() => window.open("https://discord.com/channels/@me", "_blank"), 600);
+        }).catch(() => {
+            alert("Copia este username para adicionar no Discord: rodr_14");
+            window.open("https://discord.com/channels/@me", "_blank");
+        });
+    }
+
+    document.getElementById('tryout-form').addEventListener('submit', async function(e) {
+        e.preventDefault();
+        const form = e.currentTarget;
+        const button = form.querySelector('button[type="submit"]');
+        const success = document.getElementById('success-message');
+        button.disabled = true;
+        button.textContent = "A enviar...";
+
+        const data = Object.fromEntries(new FormData(form).entries());
+        try {
+            const response = await fetch('/.netlify/functions/submit-application', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(data)
+            });
+            if (!response.ok) throw new Error('Falha ao enviar candidatura');
+            form.style.display = 'none';
+            success.style.display = 'block';
+        } catch (error) {
+            button.disabled = false;
+            button.textContent = "Submeter Avaliação";
+            alert("Não foi possível enviar a candidatura. Tenta novamente mais tarde.");
+        }
+    });
+</script>
+
+</body>
+</html>
